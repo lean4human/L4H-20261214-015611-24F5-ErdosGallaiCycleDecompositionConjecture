@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "4481593ab97f3046225e0d727e0a5404d67e2211c64cd1642d1d83af3c5bbf67",
-      "source": {
-        "revision": "3bb271dd2e785a3480338aeb51f02387d0c7350d",
-        "path": "README.md",
-        "sha256": "3b101340570f34b46006056358c2aa95cdd2bd3499be67417ee5d823f4ded712",
-        "authors": [
-          "Paul Erdős",
-          "Tibor Gallai"
-        ],
-        "locator": "Erdős, Combinatorica 1 (1981), Section IV, item 3, final paragraph on printed p. 32 (author's copy, p. 8), beginning “Gallai and I conjectured”.",
-        "prior_credit": "Paul Erdős and Tibor Gallai posed the conjecture and obtained an upper bound proportional to the number of vertices times its logarithm, as reported by Erdős. The 1966 paper of Erdős, Goodman and Pósa records an earlier formulation and credits Gallai with a complete bipartite example that rules out a bound of one fewer piece than the number of vertices."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist an absolute constant $C>0$ such that every finite simple graph $G$ on $n$ vertices has an edge decomposition into at most $Cn$ pieces, each of which is a simple cycle or a single edge?",
@@ -36,7 +23,44 @@
           "title": "Erdős–Gallai 圈分解猜想",
           "value": "形式化这一猜想可以明确圈和单边分解的统一上界。冻结命题精确规定每条边的归属，以及同一个常数必须对所有有限简单图成立。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "零顶点、一顶点和任意正阶无边图使用空分解。两顶点单边图使用一个部分。带弦的圈可以只取圈边，其他边仍需分配。",
+        "correspondence": {
+          "conclusion": "所选子图族中的每个部分均为合法类型，各部边集两两不交，边集的并恰等于原图边集，部分数至多常数乘总顶点数。",
+          "correspondence": "将任意有限顶点集双射到 Fin n，分解可沿双射往返。取合法子图的边集得到对应的边块，反向用每块的边及端点建立支撑子图，保持块数。",
+          "definitions": "简单图无向、无自环也无重边。有限连通二正则子图的边构成一个简单圈。恰含一边的子图给出一个单边部分。有限子图族依边集形成划分。",
+          "hypotheses": "先选统一的正实常数，再任取自然数阶数和图。全部顶点计入阶数，允许不连通、孤立点和无边。每个图可各自选择分解。",
+          "reviewer": "site-review-ErMV_cayhpqNsI3O-ZOHnzAWuSqoRqZoO0mHcbKE79A",
+          "scope": "本条覆盖边不交的圈与单边分解主问。1981 年相邻段的路径分解和 Hajós 的 Euler 图纯圈分解，以及 1971 年续问的可重叠覆盖，各有独立的陈述和条件。",
+          "source_statement": "审核采用 Erdős 1981 年《Combinatorica》第 1 卷第 IV 节第 3 项末段，印本第 32 页、作者存档本第 8 页。原句对每个 G(n) 要求用至多 Cn 个边不交的圈或单边覆盖全部边。1966 年第 5 节已有等价的最坏情形线性上界表述。"
+        },
+        "dependencies": "冻结目标只导入 Mathlib。重标号和分解表示之间的对应是本次静态审核的数学推导。Lean 的正式目标准入和解答验收由对应提交的题仓 CI 出证。",
+        "domains": "外层见证是正实数。顶点数与分解块数来自自然数，图取遍 Fin n 上的 SimpleGraph，成员是该图的子图。边是无序顶点对。",
+        "evidence": {
+          "audit_sha256": "a3a726a51715a7ea047955d10fb53763bb1c468743fb47f14189369f434f7eeb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "374d1dbe86df28be6fb2c21adddfd56ae8fdf1a969db7c2d2507ee7e2fdeb251"
+        },
+        "nonvacuity": "空分解不能覆盖有边图。树在正阶时逐边分解，要求使用顶点数减一块。三角形取一块就可完成分解。",
+        "preparer": "site-publication-3bb271dd2e785a3480338aeb51f02387d0c7350d",
+        "reviewer": "site-review-ErMV_cayhpqNsI3O-ZOHnzAWuSqoRqZoO0mHcbKE79A",
+        "source_sha256": "3b101340570f34b46006056358c2aa95cdd2bd3499be67417ee5d823f4ded712",
+        "target_digest": "4481593ab97f3046225e0d727e0a5404d67e2211c64cd1642d1d83af3c5bbf67"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Tibor Gallai"
+        ],
+        "locator": "Erdős, Combinatorica 1 (1981), Section IV, item 3, final paragraph on printed p. 32 (author's copy, p. 8), beginning “Gallai and I conjectured”.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős and Tibor Gallai posed the conjecture and obtained an upper bound proportional to the number of vertices times its logarithm, as reported by Erdős. The 1966 paper of Erdős, Goodman and Pósa records an earlier formulation and credits Gallai with a complete bipartite example that rules out a bound of one fewer piece than the number of vertices.",
+        "revision": "3bb271dd2e785a3480338aeb51f02387d0c7350d",
+        "sha256": "3b101340570f34b46006056358c2aa95cdd2bd3499be67417ee5d823f4ded712"
+      },
+      "state": "ready",
+      "target_digest": "4481593ab97f3046225e0d727e0a5404d67e2211c64cd1642d1d83af3c5bbf67"
     }
   }
 }
