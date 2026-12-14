@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "an absolute constant $C>0$",
+      "id": "constant",
+      "lean_fragment": "∃ C : ℝ, 0 < C ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every finite simple graph $G$ on $n$ vertices",
+      "id": "graphs",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "图是无向的，允许不连通，也允许有孤立顶点。",
+      "id": "graph-assumptions",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "每个部分是一个简单圈或一条单边",
+      "id": "parts",
+      "lean_fragment": "∃ D : Finset G.Subgraph,\n        (∀ H ∈ D, (H.coe.Connected ∧ H.coe.IsRegularOfDegree 2) ∨\n          H.coe.edgeFinset.card = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each edge lies in exactly one piece, and distinct pieces may share vertices.",
+      "id": "partition",
+      "lean_fragment": "Set.PairwiseDisjoint (D : Set G.Subgraph) (fun H => H.edgeSet) ∧\n        (⋃ H ∈ D, H.edgeSet) = G.edgeSet",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "至多 $Cn$ 个部分",
+      "id": "bound",
+      "lean_fragment": "(D.card : ℝ) ≤ C * (n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "When $G$ has no edges, the empty decomposition is allowed.",
+      "id": "edgeless",
+      "lean_fragment": "∃ D : Finset G.Subgraph,\n        (∀ H ∈ D, (H.coe.Connected ∧ H.coe.IsRegularOfDegree 2) ∨\n          H.coe.edgeFinset.card = 1) ∧\n        Set.PairwiseDisjoint (D : Set G.Subgraph) (fun H => H.edgeSet) ∧\n        (⋃ H ∈ D, H.edgeSet) = G.edgeSet ∧\n        (D.card : ℝ) ≤ C * (n : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3bb271dd2e785a3480338aeb51f02387d0c7350d",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement fixes the order of the quantifiers, describes the permitted parts and requires each edge to belong to exactly one part. It includes the empty partition for edgeless graphs.",
+      "credit": "Paul Erdős credited the conjecture jointly to himself and Tibor Gallai in 1981. Erdős, Goodman and Pósa recorded an earlier formulation in 1966. OpenAI gave a complete affirmative proof in 2026.",
+      "motivation": "A forest has no cycles, so each of its edges must form a part on its own. The conjecture asks whether a linear bound on the number of parts can hold uniformly for every finite simple graph.",
+      "statement": "Does there exist an absolute constant $C>0$ such that every finite simple graph $G$ on $n$ vertices has an edge decomposition into at most $Cn$ pieces, each of which is a simple cycle or a single edge?",
+      "title": "Erdős–Gallai Cycle Decomposition Conjecture"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题明确规定统一常数与逐图选择分解的先后关系、允许的部分以及每条边的唯一归属，并涵盖无边图的空分解。",
+      "credit": "Paul Erdős 在 1981 年将猜想归于他与 Tibor Gallai。Erdős、Goodman 和 Pósa 在 1966 年记载了更早的表述。OpenAI 于 2026 年给出完整的肯定证明。",
+      "motivation": "森林没有圈，每条边都得单独占一块。这个猜想问的是，所有有限简单图的圈与单边分解所需块数，能否由同一个线性上界控制。",
+      "statement": "是否存在绝对常数 $C>0$，使得任意有 $n$ 个顶点的有限简单图 $G$ 的边都能分解成至多 $Cn$ 个部分，每个部分是一个简单圈或一条单边？",
+      "title": "Erdős–Gallai 圈分解猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-015611-24F5-ErdosGallaiCycleDecompositionConjecture",
+  "review_scope": {
+    "boundary_cases": "零顶点、一顶点和任意正阶无边图使用空分解。两顶点单边图使用一个部分。带弦的圈可以只取圈边，其他边仍需分配。",
+    "correspondence": {
+      "conclusion": "所选子图族中的每个部分均为合法类型，各部边集两两不交，边集的并恰等于原图边集，部分数至多常数乘总顶点数。",
+      "correspondence": "将任意有限顶点集双射到 Fin n，分解可沿双射往返。取合法子图的边集得到对应的边块，反向用每块的边及端点建立支撑子图，保持块数。",
+      "definitions": "简单图无向、无自环也无重边。有限连通二正则子图的边构成一个简单圈。恰含一边的子图给出一个单边部分。有限子图族依边集形成划分。",
+      "hypotheses": "先选统一的正实常数，再任取自然数阶数和图。全部顶点计入阶数，允许不连通、孤立点和无边。每个图可各自选择分解。",
+      "reviewer": "site-review-ErMV_cayhpqNsI3O-ZOHnzAWuSqoRqZoO0mHcbKE79A",
+      "scope": "本条覆盖边不交的圈与单边分解主问。1981 年相邻段的路径分解和 Hajós 的 Euler 图纯圈分解，以及 1971 年续问的可重叠覆盖，各有独立的陈述和条件。",
+      "source_statement": "审核采用 Erdős 1981 年《Combinatorica》第 1 卷第 IV 节第 3 项末段，印本第 32 页、作者存档本第 8 页。原句对每个 G(n) 要求用至多 Cn 个边不交的圈或单边覆盖全部边。1966 年第 5 节已有等价的最坏情形线性上界表述。"
+    },
+    "dependencies": "冻结目标只导入 Mathlib。重标号和分解表示之间的对应是本次静态审核的数学推导。Lean 的正式目标准入和解答验收由对应提交的题仓 CI 出证。",
+    "domains": "外层见证是正实数。顶点数与分解块数来自自然数，图取遍 Fin n 上的 SimpleGraph，成员是该图的子图。边是无序顶点对。",
+    "nonvacuity": "空分解不能覆盖有边图。树在正阶时逐边分解，要求使用顶点数减一块。三角形取一块就可完成分解。",
+    "preparer": "site-publication-3bb271dd2e785a3480338aeb51f02387d0c7350d",
+    "reviewer": "site-review-ErMV_cayhpqNsI3O-ZOHnzAWuSqoRqZoO0mHcbKE79A",
+    "source_sha256": "3b101340570f34b46006056358c2aa95cdd2bd3499be67417ee5d823f4ded712",
+    "target_digest": "4481593ab97f3046225e0d727e0a5404d67e2211c64cd1642d1d83af3c5bbf67"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Tibor Gallai"
+    ],
+    "locator": "Erdős, Combinatorica 1 (1981), Section IV, item 3, final paragraph on printed p. 32 (author's copy, p. 8), beginning “Gallai and I conjectured”.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős and Tibor Gallai posed the conjecture and obtained an upper bound proportional to the number of vertices times its logarithm, as reported by Erdős. The 1966 paper of Erdős, Goodman and Pósa records an earlier formulation and credits Gallai with a complete bipartite example that rules out a bound of one fewer piece than the number of vertices.",
+    "revision": "3bb271dd2e785a3480338aeb51f02387d0c7350d",
+    "sha256": "3b101340570f34b46006056358c2aa95cdd2bd3499be67417ee5d823f4ded712"
+  },
+  "source_digest": "3b101340570f34b46006056358c2aa95cdd2bd3499be67417ee5d823f4ded712",
+  "sources": {
+    "README.md": {
+      "sha256": "3b101340570f34b46006056358c2aa95cdd2bd3499be67417ee5d823f4ded712"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nopen scoped Classical in\n  ∃ C : ℝ, 0 < C ∧\n    ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n      ∃ D : Finset G.Subgraph,\n        (∀ H ∈ D, (H.coe.Connected ∧ H.coe.IsRegularOfDegree 2) ∨\n          H.coe.edgeFinset.card = 1) ∧\n        Set.PairwiseDisjoint (D : Set G.Subgraph) (fun H => H.edgeSet) ∧\n        (⋃ H ∈ D, H.edgeSet) = G.edgeSet ∧\n        (D.card : ℝ) ≤ C * (n : ℝ)\n)\n",
+    "state": "preparing",
+    "target_digest": "4481593ab97f3046225e0d727e0a5404d67e2211c64cd1642d1d83af3c5bbf67"
+  },
+  "target_id": "proposition"
+}

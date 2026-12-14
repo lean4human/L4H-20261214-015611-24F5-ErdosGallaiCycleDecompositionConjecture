@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零阶时上界等于零。二顶点单边图强制上界至少为一，因此正性条件符合原问。",
+      "clause": "constant",
+      "conclusion": "在所有图上保持同一 C 时得到原文要求的统一线性尺度。",
+      "definitions": "绝对常数由量词次序表达。正性是严格的实数不等式零小于 C。",
+      "dependencies": "实数的序、乘法以及自然数向实数的嵌入用于比较块数与顶点数乘常数。",
+      "hypotheses": "原句给出一个系数乘顶点数的上界，任何能满足所有输入的正实常数均可作见证。",
+      "nonvacuity": "二顶点一边的输入至少要用一个块，由此可直接推出任何见证的 C 至少为二分之一。",
+      "quantifiers": "存在正实数 C 的量词在对 n 和 G 的全称量词之外，因此一次选取的见证必须适用于所有输入。",
+      "scope_and_credit": "1981 年原句将 C 放在覆盖每个 G(n) 的要求中，并由 Erdős 将猜想共同归于 Gallai。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "自然数范围含零和一，此时简单图没有边。正阶图可以有若干孤立点或全部孤立。",
+      "clause": "graphs",
+      "conclusion": "双射搬运图的邻接和每块边集并保持块数，所以编号图的分解可以返回任意同阶有限简单图。",
+      "definitions": "Fin n 有恰好 n 个元素，SimpleGraph 的邻接对称且无自环，边是无序顶点对。",
+      "dependencies": "由有限顶点集与 Fin n 的等势以及邻接在图同构下的保持，得到编号和反向搬运。",
+      "hypotheses": "有限性来自 Fin n。图的邻接由 G 自由给出，全部顶点在编号中占一个位置。",
+      "nonvacuity": "三顶点时既量化到三角形，也量化到一条边和一个孤立点组成的图。",
+      "quantifiers": "任取自然数 n，再取遍 Fin n 上的所有简单图。任意有限顶点集都能由一个双射带进此量词的范围。",
+      "scope_and_credit": "1981 年的 every G(n) 是一般图量词。OpenAI 定理 1.1 也覆盖任意有限简单无向图。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "无边图是一种允许的输入。互相分离的有边分量各自满足边的唯一归属条件。",
+      "clause": "graph-assumptions",
+      "conclusion": "界使用 Fin n 的全部顶点数。分解的覆盖要求只作用于边，孤立点可以留在所有部分之外。",
+      "definitions": "无向性是邻接的对称性。孤立顶点可在 Fin n 中存在，同时在 G 中没有任何邻边。",
+      "dependencies": "SimpleGraph 的图结构提供对称性。Connected 施加在成员 H 的自身顶点类型上。",
+      "hypotheses": "连通和二正则只出现在圈块的条件里，因此原图可分为多个分量，顶点也可全部孤立。",
+      "nonvacuity": "一条边加任意多个孤立点仍须覆盖该边。两个不相连的三角形可以分别用一个圈块。",
+      "quantifiers": "图的全称量词遍历 SimpleGraph (Fin n) 的每个元素，节点数 n 覆盖所有自然数。",
+      "scope_and_credit": "一般图的范围与 1981 年末段及 2026 年论文引言一致。线性最小度是其他已知特例的额外条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "无自环和重边使简单圈长度至少为三。连通二正则分支要求有顶点，度数条件确保有边。两个互不相连的二正则分量必须分开。",
+      "clause": "parts",
+      "conclusion": "从每个子图取边集得到合法的圈边集或单元素边集。反向按每个块的边和端点构造支撑子图。",
+      "definitions": "在有限连通二正则简单图中，沿未回退的边行走得到简单圈。圈上顶点的两条边已在圈内，连通性令全图等于该圈。反向每个简单圈的支撑子图也满足两条件。",
+      "dependencies": "Mathlib 的 H.coe 把子图当作其顶点子类型上的图。Connected 和 IsRegularOfDegree 在该图中判断，edgeFinset.card 计数无序边。",
+      "hypotheses": "所选块是 G 的子图，可以只取圈边而省略弦。单边分支的子图可携带孤立点，其边集依然正好是一条边。",
+      "nonvacuity": "三角形支撑子图满足圈分支。森林里不存在圈分支的成员，任何合法的非空分解须逐边取块。",
+      "quantifiers": "每张图各自选一个有限子图族 D。每个入选 H 都须满足圈分支或单边分支，两种块可同在一个分解里。",
+      "scope_and_credit": "1981 年使用 circuits or edges。2026 年论文引言明定圈为长度至少三的简单圈，Lean 外部证明用闭游走的 IsCycle 表示。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空族的并是空集，正好在无边图上满足覆盖。有边图会因并集少边而排除空族。",
+      "clause": "partition",
+      "conclusion": "每条边恰分配一次。合法块均有边，故不同成员的边集不可能相同，取边集保留成员个数。",
+      "definitions": "两两边不交使每条边至多归入一个块。并集等于原图边集使每条原图边至少归入一个块。",
+      "dependencies": "Mathlib 的 Set.PairwiseDisjoint 在子图的 edgeSet 上求值，双重集合并按有限子图族成员遍历。",
+      "hypotheses": "每个成员是 G 的子图，所以只使用 G 的边。不同成员可共享顶点，包括共享圈上的顶点。",
+      "nonvacuity": "仅共享一个顶点的两个三角形可以各自为块。共享实际边的两个三角形若同时入选，会违反两两边不交。",
+      "quantifiers": "对 D 中任意两个不同成员判断它们的边集不交，并对所有入选成员取边集的并。",
+      "scope_and_credit": "1966 年第 5 节、1971 年第 11 项的主命题及 1981 年末段都要求边不交。1971 年后一句另问允许重叠的覆盖。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "恰好等于 Cn 的分解满足上界。正的小阶数可逐边分解，零阶图可用零个块。",
+      "clause": "bound",
+      "conclusion": "证明该不等式的全称存在断言回答原问为真。否证须为任意正 C 提供图，使所有合法分解严格超过 Cn。",
+      "definitions": "D.card 是部分数，顶点数是 n。两者嵌入实数后，以非严格不等式表达至多 Cn。",
+      "dependencies": "Finset.card 计数分解块。由上游最终大 O 线性界转回全阶数线性界时，有限个小规模由逐边分解处理。",
+      "hypotheses": "统一正实常数在输入之前选出，原图的所有顶点计入乘积，包含不承担任何边的孤立点。",
+      "nonvacuity": "有 n 个顶点的树需要恰好 n 减一条单边块，说明统一上界必须在非平凡输入上成立。",
+      "quantifiers": "每个输入图存在一个 D，块类型、两两边不交、完整覆盖和块数上界共同约束这一个见证。",
+      "scope_and_credit": "1981 年的较弱上界多出顶点数的对数因子。OpenAI 2026 年定理 1.1 和固定 Lean 证明给出原问要求的线性上界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零顶点和一顶点的简单图必然无边。由多个孤立顶点构成的图同样允许空分解。",
+      "clause": "edgeless",
+      "conclusion": "取空族满足全部四个合取条件。零顶点时右端为零，空族的大小恰好达到上界。",
+      "definitions": "无边图的边集为空，空子图族的边集并为空，基数为零。逐成员性质和两两不交在空族上成立。",
+      "dependencies": "依赖空有限集的零基数、空索引并的空性和正实常数乘自然数嵌入所得的非负性。",
+      "hypotheses": "n 是自然数而 C 严格为正，所以乘积非负。有限子图族的类型允许空见证。",
+      "nonvacuity": "任何一条实际边都会使空族的并无法等于原图边集，因此空分解恰适用于无边输入。",
+      "quantifiers": "任取无边图后的存在量词允许选 D 为空 Finset，此选择覆盖包括 n 等于零在内的各个阶数。",
+      "scope_and_credit": "OpenAI 预印本第 31 页由命题 7.2 得到所有正阶情形，并以空分割补齐零顶点。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "374d1dbe86df28be6fb2c21adddfd56ae8fdf1a969db7c2d2507ee7e2fdeb251",
+  "repository": "lean4human/L4H-20261214-015611-24F5-ErdosGallaiCycleDecompositionConjecture",
+  "reviewer_operation": "site-review-ErMV_cayhpqNsI3O-ZOHnzAWuSqoRqZoO0mHcbKE79A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Erdős 1981 年选定版本要求每个有限简单图的全部边都能由统一线性数目的边不交圈或单边覆盖。这恰是边划分。任意有限顶点集都可沿双射重标号到 Fin n，并可将每个分解传回原图。把 Lean 子图取边集可得到原题部分，合法块有边且不同块边集不交，因此保留块数。反向用每块的边及端点造支撑子图，也保留块数。正向证明给出一个对所有图有效的正实常数。否证须对任意正实常数给出一个有限图，使其所有合法分解都超出该常数乘顶点数。固定 Formal Conjectures 主声明以最终线性上界函数表述同一命题。由同时适用的线性常数可取线性函数，反向对充分大的阶数采用大 O 界，对有限多个正的小阶数用逐边分解并增大统一常数，零阶图取空分解。1981 年文章在同段报告顶点数乘对数的上界。OpenAI 2026 年定理 1.1 通过命题 7.2 的正阶归纳与零阶空分解，在全部量词范围上给出肯定答案。",
+  "source_digest": "3b101340570f34b46006056358c2aa95cdd2bd3499be67417ee5d823f4ded712",
+  "target_id": "proposition"
+}
