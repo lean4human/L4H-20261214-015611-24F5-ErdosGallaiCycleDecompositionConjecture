@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-015611-24F5-ErdosGallaiCycleDecompositionConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "4481593ab97f3046225e0d727e0a5404d67e2211c64cd1642d1d83af3c5bbf67",
+      "source": {
+        "revision": "5bdcb74f14af35fd18b0213cc9ee3305f8fabb72",
+        "path": "README.md",
+        "sha256": "dd7eca6c43d47f4524bb2ab3f6372dc493c84da9ed44f17130ee62616c0d5303",
+        "authors": [
+          "Paul Erdős",
+          "Tibor Gallai"
+        ],
+        "locator": "Erdős, Combinatorica 1 (1981), Section IV, item 3, final paragraph on printed p. 32 (author's copy, p. 8), beginning “Gallai and I conjectured”.",
+        "prior_credit": "Paul Erdős and Tibor Gallai posed the conjecture and obtained an upper bound proportional to the number of vertices times its logarithm, as reported by Erdős. The 1966 paper of Erdős, Goodman and Pósa records an earlier formulation and credits Gallai with a complete bipartite example that rules out a bound of one fewer piece than the number of vertices."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist an absolute constant $C>0$ such that every finite simple graph $G$ on $n$ vertices has an edge decomposition into at most $Cn$ pieces, each of which is a simple cycle or a single edge?",
+          "title": "Erdős–Gallai Cycle Decomposition Conjecture",
+          "value": "Formalizing the conjecture pins down the universal bound for decomposing a graph into cycles and single edges. It makes precise which edges each piece accounts for and which constant must work uniformly across all finite simple graphs."
+        },
+        "zh": {
+          "statement": "是否存在绝对常数 $C>0$，使得任意有 $n$ 个顶点的有限简单图 $G$ 的边都能分解成至多 $Cn$ 个部分，每个部分是一个简单圈或一条单边？",
+          "title": "Erdős–Gallai 圈分解猜想",
+          "value": "形式化这一猜想可以明确圈和单边分解的统一上界。冻结命题精确规定每条边的归属，以及同一个常数必须对所有有限简单图成立。"
+        }
+      }
+    }
+  }
 }
